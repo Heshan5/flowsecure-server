@@ -1,0 +1,42 @@
+# @name login
+POST http://localhost:4000/auth/login
+Content-Type: application/json
+
+{
+  "email": "heshan@test.com",
+  "password": "password123"
+}
+
+###
+
+# @name createBoard
+POST http://localhost:4000/boards
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "name": "My First Kanban Board"
+}
+
+###
+
+# @name createColumn
+POST http://localhost:4000/boards/{{createBoard.response.body.board.id}}/columns
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "title": "To Do"
+}
+
+###
+
+# @name createCard
+POST http://localhost:4000/boards/columns/{{createColumn.response.body.column.id}}/cards
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "title": "Build the frontend",
+  "description": "Create the Next.js UI"
+}
